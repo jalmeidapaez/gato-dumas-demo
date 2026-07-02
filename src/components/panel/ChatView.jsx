@@ -53,7 +53,7 @@ export default function ChatView() {
   const isEmpty = messages.length === 0
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-full flex-col" style={{ minHeight: 0 }}>
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
         <div className="flex items-center gap-3">
