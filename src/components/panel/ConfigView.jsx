@@ -1,0 +1,106 @@
+import { useState } from 'react'
+
+const defaultData = {
+  nombre: 'Instituto Gato Dumas — Sede Pilar',
+  direccion: 'Las Palmas del Pilar Shopping, Ramal Pilar Km 50',
+  telefono: '0230-4667114',
+  email: 'pilar@gatodumas.com',
+  apertura: '09:00',
+  cierre: '18:00',
+  descripcion:
+    'Escuela de gastronomía profesional líder en Argentina, con más de 25 años de trayectoria. Ofrecemos carreras largas con título oficial, cursos cortos y programas internacionales. 100% presencial, docentes activos en el rubro y alianzas con École Ducasse (Francia) y Universidad de Palermo.',
+}
+
+export default function ConfigView() {
+  const [data, setData] = useState(defaultData)
+  const [saved, setSaved] = useState(false)
+
+  function handleSave(e) {
+    e.preventDefault()
+    setSaved(true)
+    setTimeout(() => setSaved(false), 2000)
+  }
+
+  return (
+    <div className="px-6 py-8 max-w-3xl">
+      <h1 className="text-2xl font-bold text-slate-800">Configuración del instituto</h1>
+      <p className="mt-1 text-slate-500">
+        Estos datos los usa Chef IA para responder. Si cambiás algo, lo va a tener en cuenta.
+      </p>
+
+      <form onSubmit={handleSave}>
+        {/* Datos generales */}
+        <div className="mt-6 rounded-2xl border border-slate-100 bg-white p-6">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">DATOS GENERALES</p>
+          <div className="space-y-4">
+            <Field label="Nombre del instituto" value={data.nombre} onChange={v => setData(d => ({ ...d, nombre: v }))} />
+            <Field label="Dirección" value={data.direccion} onChange={v => setData(d => ({ ...d, direccion: v }))} />
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Teléfono" value={data.telefono} onChange={v => setData(d => ({ ...d, telefono: v }))} />
+              <Field label="Email" value={data.email} onChange={v => setData(d => ({ ...d, email: v }))} />
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Horario apertura" value={data.apertura} onChange={v => setData(d => ({ ...d, apertura: v }))} type="time" />
+              <Field label="Horario cierre"   value={data.cierre}   onChange={v => setData(d => ({ ...d, cierre: v }))}   type="time" />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-medium text-slate-700">Descripción general</label>
+              <textarea
+                value={data.descripcion}
+                onChange={e => setData(d => ({ ...d, descripcion: e.target.value }))}
+                rows={4}
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" className="mt-6 btn-primary">
+          {saved ? '✓ Guardado' : 'Guardar cambios'}
+        </button>
+      </form>
+
+      {/* Danger zone */}
+      <div className="mt-4 rounded-2xl border border-red-100 bg-red-50 p-6">
+        <div className="mb-2 flex items-center gap-2 font-semibold text-red-600">
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          ZONA DE PELIGRO
+        </div>
+        <p className="text-sm text-slate-600">
+          Borra todas las conversaciones de la demo y vuelve al estado inicial.
+          Usalo para dejar la demo limpia antes de mostrársela a alguien nuevo.
+        </p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-red-200 bg-white px-4 py-2.5 text-sm text-red-600 hover:bg-red-50"
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+            <path d="M8 16H3v5" />
+          </svg>
+          Resetear demo
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function Field({ label, value, onChange, type = 'text' }) {
+  return (
+    <div>
+      <label className="mb-1 block text-sm font-medium text-slate-700">{label}</label>
+      <input
+        type={type}
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+      />
+    </div>
+  )
+}
