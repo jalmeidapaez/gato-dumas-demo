@@ -55,49 +55,46 @@ export default function ChatView() {
   return (
     <div className="flex h-full flex-col" style={{ minHeight: 0 }}>
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
+      <div className="flex items-center justify-between border-b border-ink-200 bg-white/80 px-6 py-3.5 backdrop-blur">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-100 text-xl">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gold-grad text-xl shadow-gold">
             👨‍🍳
           </div>
           <div>
-            <div className="font-semibold text-slate-800">Chef IA</div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="inline-block h-2 w-2 rounded-full bg-green-400" />
+            <div className="font-serif text-lg font-semibold text-ink-900">Gatto</div>
+            <div className="flex items-center gap-1.5 text-xs text-ink-500">
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
               Asesor virtual · En línea
             </div>
           </div>
         </div>
-        <button
-          className="btn-ghost text-sm"
-          onClick={() => window.location.reload()}
-        >
-          + Nueva conversación
+        <button className="btn-ghost text-sm" onClick={() => window.location.reload()}>
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 5v14M5 12h14" /></svg>
+          Nueva conversación
         </button>
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4 chat-bg">
-        {/* Welcome + suggestions */}
+      <div className="chat-bg flex-1 space-y-4 overflow-y-auto px-6 py-6">
         {isEmpty && (
           <div>
             <div className="flex justify-start">
               <div
-                className="max-w-[80%] px-4 py-2.5 text-sm leading-relaxed shadow-sm bg-white text-slate-700"
-                style={{ borderRadius: '2px 24px 24px 24px' }}
+                className="max-w-[80%] bg-white px-4 py-2.5 text-sm leading-relaxed text-ink-700 shadow-sm"
+                style={{ borderRadius: '4px 20px 20px 20px' }}
               >
-                ¡Hola! 😊 Soy Chef IA, el asesor virtual de Gato Dumas Pilar. ¿En qué te puedo ayudar hoy?
+                ¡Hola! 😊 Soy Gatto, el asesor virtual de Gato Dumas Pilar. ¿En qué te puedo ayudar hoy?
               </div>
             </div>
-            <p className="mt-6 mb-3 text-xs font-semibold uppercase tracking-widest text-slate-400">
+            <p className="mb-3 mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">
               Probá con...
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {SUGERENCIAS.map(s => (
                 <button
                   key={s}
                   onClick={() => sendMessage(s)}
-                  className="rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-brand-600 transition-all hover:border-brand-200 hover:bg-brand-50"
+                  className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-left text-sm text-ink-700 transition-all hover:border-brand-300 hover:bg-brand-50 hover:shadow-soft"
                 >
                   {s}
                 </button>
@@ -106,15 +103,14 @@ export default function ChatView() {
           </div>
         )}
 
-        {/* Conversation */}
         {messages.map((m, i) => (
           <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div
               className="max-w-[80%] px-4 py-2.5 text-sm leading-relaxed shadow-sm"
               style={{
-                borderRadius: m.from === 'user' ? '24px 2px 24px 24px' : '2px 24px 24px 24px',
-                background: m.from === 'user' ? '#2563EB' : '#fff',
-                color: m.from === 'user' ? '#fff' : '#334155',
+                borderRadius: m.from === 'user' ? '20px 4px 20px 20px' : '4px 20px 20px 20px',
+                background: m.from === 'user' ? '#1C1917' : '#fff',
+                color: m.from === 'user' ? '#FAF8F5' : '#44403C',
               }}
             >
               {m.text}
@@ -122,18 +118,14 @@ export default function ChatView() {
           </div>
         ))}
 
-        {/* Typing indicator */}
         {loading && (
           <div className="flex justify-start">
-            <div
-              className="px-4 py-3 bg-white shadow-sm"
-              style={{ borderRadius: '2px 24px 24px 24px' }}
-            >
+            <div className="bg-white px-4 py-3 shadow-sm" style={{ borderRadius: '4px 20px 20px 20px' }}>
               <div className="flex gap-1">
                 {[0, 1, 2].map(i => (
                   <span
                     key={i}
-                    className="block h-2 w-2 rounded-full bg-slate-300"
+                    className="block h-2 w-2 rounded-full bg-brand-400"
                     style={{ animation: `bounce 1s ${i * 0.15}s infinite` }}
                   />
                 ))}
@@ -145,36 +137,30 @@ export default function ChatView() {
       </div>
 
       {/* Input */}
-      <div className="border-t border-slate-100 bg-white px-4 py-3">
+      <div className="border-t border-ink-200 bg-white/80 px-4 py-3 backdrop-blur">
         <form onSubmit={handleSubmit} className="flex items-center gap-3">
           <input
             value={input}
             onChange={e => setInput(e.target.value)}
-            placeholder="Escribile a Chef IA como si fueras un prospecto..."
-            className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-brand-300 focus:bg-white"
+            placeholder="Escribile a Gatto como si fueras un prospecto..."
+            className="flex-1 rounded-full border border-ink-200 bg-ink-50 px-5 py-3 text-sm text-ink-900 outline-none transition-all focus:border-brand-400 focus:bg-white focus:ring-2 focus:ring-brand-100"
             disabled={loading}
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="rounded-full bg-brand-600 p-2.5 text-white hover:bg-brand-700 disabled:opacity-40"
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gold-grad text-ink-900 shadow-gold transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40 disabled:shadow-none"
+            aria-label="Enviar mensaje"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="m22 2-7 20-4-9-9-4 20-7z" /><path d="M22 2 11 13" />
             </svg>
           </button>
         </form>
-        <p className="mt-2 text-center text-xs text-slate-400">
-          Demo. En producción, Chef IA atiende desde el WhatsApp de Gato Dumas.
+        <p className="mt-2 text-center text-xs text-ink-400">
+          Demo. En producción, Gatto atiende desde el WhatsApp de Gato Dumas.
         </p>
       </div>
-
-      <style>{`
-        @keyframes bounce {
-          0%, 80%, 100% { transform: translateY(0); }
-          40% { transform: translateY(-6px); }
-        }
-      `}</style>
     </div>
   )
 }

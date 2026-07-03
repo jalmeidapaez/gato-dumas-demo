@@ -22,16 +22,17 @@ export default function ConfigView() {
   }
 
   return (
-    <div className="px-6 py-8 max-w-3xl">
-      <h1 className="text-2xl font-bold text-slate-800">Configuración del instituto</h1>
-      <p className="mt-1 text-slate-500">
-        Estos datos los usa Chef IA para responder. Si cambiás algo, lo va a tener en cuenta.
+    <div className="max-w-3xl px-6 py-8">
+      <p className="eyebrow">Base de conocimiento</p>
+      <h1 className="mt-1 font-serif text-3xl font-bold text-ink-900">Configuración del instituto</h1>
+      <p className="mt-1 text-ink-500">
+        Estos datos los usa Gatto para responder. Si cambiás algo, lo va a tener en cuenta.
       </p>
 
       <form onSubmit={handleSave}>
         {/* Datos generales */}
-        <div className="mt-6 rounded-2xl border border-slate-100 bg-white p-6">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">DATOS GENERALES</p>
+        <div className="mt-6 rounded-2xl border border-ink-200 bg-white p-6 shadow-soft">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-ink-400">Datos generales</p>
           <div className="space-y-4">
             <Field label="Nombre del instituto" value={data.nombre} onChange={v => setData(d => ({ ...d, nombre: v }))} />
             <Field label="Dirección" value={data.direccion} onChange={v => setData(d => ({ ...d, direccion: v }))} />
@@ -44,12 +45,12 @@ export default function ConfigView() {
               <Field label="Horario cierre"   value={data.cierre}   onChange={v => setData(d => ({ ...d, cierre: v }))}   type="time" />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-medium text-slate-700">Descripción general</label>
+              <label className="mb-1 block text-sm font-medium text-ink-700">Descripción general</label>
               <textarea
                 value={data.descripcion}
                 onChange={e => setData(d => ({ ...d, descripcion: e.target.value }))}
                 rows={4}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+                className="w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
               />
             </div>
           </div>
@@ -61,7 +62,7 @@ export default function ConfigView() {
       </form>
 
       {/* Danger zone */}
-      <div className="mt-4 rounded-2xl border border-red-100 bg-red-50 p-6">
+      <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-6">
         <div className="mb-2 flex items-center gap-2 font-semibold text-red-600">
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -69,7 +70,7 @@ export default function ConfigView() {
           </svg>
           ZONA DE PELIGRO
         </div>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink-600">
           Borra todas las conversaciones de la demo y vuelve al estado inicial.
           Usalo para dejar la demo limpia antes de mostrársela a alguien nuevo.
         </p>
@@ -94,12 +95,12 @@ export default function ConfigView() {
 function Field({ label, value, onChange, type = 'text' }) {
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-slate-700">{label}</label>
+      <label className="mb-1 block text-sm font-medium text-ink-700">{label}</label>
       <input
         type={type}
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
+        className="w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100"
       />
     </div>
   )

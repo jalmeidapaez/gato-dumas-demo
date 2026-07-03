@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 
 const items = [
-  { id: 'chat',      label: 'Chat con Chef IA', icon: <MessageCircleIcon /> },
+  { id: 'chat',      label: 'Chat con Gatto', icon: <MessageCircleIcon /> },
   { id: 'historial', label: 'Historial',         icon: <ClockIcon /> },
   { id: 'programas', label: 'Programas',         icon: <BookOpenIcon /> },
   { id: 'config',    label: 'Configuración',     icon: <SettingsIcon /> },

@@ -9,84 +9,96 @@ const convo = [
 
 export default function Hero() {
   const navigate = useNavigate()
+
   return (
-    <main className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-8 lg:grid-cols-2">
-      {/* Left column */}
-      <div className="animate-slideUp">
-        <span className="chip bg-brand-100 text-brand-700">
-          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-          </svg>
-          Agente Comercial con IA
-        </span>
-
-        <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-          Conocé a <span className="text-brand-600">Chef IA</span>,<br />
-          el asesor que nunca duerme.
-        </h1>
-
-        <p className="mt-5 text-lg leading-relaxed text-slate-600">
-          Responde consultas de prospectos sobre carreras, aranceles e inscripciones
-          las 24 horas. Califica el interés, deriva a la secretaria cuando hay
-          intención real, y registra cada lead en el CRM.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button className="btn-primary text-base" onClick={() => navigate('/panel')}>
-            Probar la demo
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </button>
-          <span className="text-sm text-slate-500">No necesitás instalar nada.</span>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {['Sin consultas sin responder', 'Disponible 24/7', 'Habla como persona'].map(t => (
-            <span key={t} className="inline-flex items-center gap-1.5 text-sm text-slate-600">
-              <svg className="h-4 w-4 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              {t}
-            </span>
-          ))}
-        </div>
+    <section className="relative overflow-hidden">
+      {/* Warm ambient mesh */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl animate-meshdrift" />
+        <div className="absolute top-40 -left-32 h-80 w-80 rounded-full bg-brand-100/60 blur-3xl animate-meshdrift-slow" />
       </div>
 
-      {/* Right column — chat widget */}
-      <div className="animate-pop mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] border border-white bg-white shadow-soft">
-        {/* Header */}
-        <div className="flex items-center gap-3 bg-brand-600 px-5 py-4 text-white">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-xl">
-            👨‍🍳
+      <main className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 pb-24 pt-14 lg:grid-cols-[1.05fr_0.95fr]">
+        {/* Left column */}
+        <div className="animate-slideUp">
+          <span className="chip border border-brand-200 bg-brand-50 text-brand-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+            Agente Comercial con IA
+          </span>
+
+          <h1 className="mt-6 font-serif text-5xl font-bold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
+            Conocé a <span className="gold-text">Gatto</span>,
+            <br />el asesor que nunca duerme.
+          </h1>
+
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-600">
+            Responde consultas de prospectos sobre carreras, aranceles e inscripciones
+            las 24&nbsp;horas. Califica el interés, deriva al asistente de admisiones cuando hay
+            intención real, y registra cada lead en el CRM.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <button className="btn-gold text-base" onClick={() => navigate('/panel')}>
+              Probar la demo
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <span className="text-sm text-ink-500">No necesitás instalar nada.</span>
           </div>
-          <div>
-            <div className="font-semibold">Chef IA</div>
-            <div className="flex items-center gap-1.5 text-xs text-brand-100">
-              <span className="h-2 w-2 rounded-full bg-green-400 inline-block" />
-              En línea
-            </div>
+
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            {['Cero consultas sin responder', 'Disponible 24/7', 'Habla como persona'].map(t => (
+              <span key={t} className="inline-flex items-center gap-2 text-sm font-medium text-ink-700">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-700">
+                  <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                {t}
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Messages */}
-        <div className="chat-bg space-y-2.5 px-4 py-5">
-          {convo.map((m, i) => (
-            <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div
-                className="max-w-[80%] px-4 py-2.5 text-sm leading-relaxed shadow-sm"
-                style={{
-                  borderRadius: m.from === 'user' ? '24px 2px 24px 24px' : '2px 24px 24px 24px',
-                  background: m.from === 'user' ? '#2563EB' : '#fff',
-                  color: m.from === 'user' ? '#fff' : '#334155',
-                }}
-              >
-                {m.text}
+        {/* Right column — floating chat widget */}
+        <div className="animate-pop relative mx-auto w-full max-w-sm">
+          <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gold-grad opacity-20 blur-2xl" />
+          <div className="animate-floaty overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-float">
+            {/* Header */}
+            <div className="grain relative flex items-center gap-3 bg-ink-grad px-5 py-4 text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-grad text-xl shadow-gold">
+                👨‍🍳
+              </div>
+              <div className="relative">
+                <div className="font-serif text-lg font-semibold">Gatto</div>
+                <div className="flex items-center gap-1.5 text-xs text-ink-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block" />
+                  En línea
+                </div>
               </div>
             </div>
-          ))}
+
+            {/* Messages */}
+            <div className="chat-bg space-y-2.5 px-4 py-5">
+              {convo.map((m, i) => (
+                <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div
+                    className="max-w-[82%] px-4 py-2.5 text-sm leading-relaxed shadow-sm"
+                    style={{
+                      borderRadius: m.from === 'user' ? '20px 4px 20px 20px' : '4px 20px 20px 20px',
+                      background: m.from === 'user' ? '#1C1917' : '#fff',
+                      color: m.from === 'user' ? '#FAF8F5' : '#44403C',
+                    }}
+                  >
+                    {m.text}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </section>
   )
 }
