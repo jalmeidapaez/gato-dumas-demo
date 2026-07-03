@@ -41,6 +41,10 @@
   from { stroke-dashoffset: 240; }
   to   { stroke-dashoffset: 0; }
 }
+@keyframes ing-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
 
 .animate-slideUp { animation: 0.6s cubic-bezier(0.22,1,0.36,1) forwards slideUp; }
 .animate-pop { animation: 0.5s cubic-bezier(0.22,1,0.36,1) forwards pop; }
@@ -143,6 +147,16 @@
 
   /* Accent text — signature teal (solid, editorial) */
   .gold-text { color: #00707C; }
+
+  /* IngenierIA studio signature — animated teal shimmer on "IA" */
+  .ingenieria-mark {
+    background: linear-gradient(100deg, #00707C 0%, #75C2B8 35%, #45A898 55%, #00707C 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ing-shimmer 4s linear infinite;
+  }
 
   /* Centered section title with side rules (institutional motif) */
   .rule-title {

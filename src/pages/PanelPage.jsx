@@ -6,6 +6,7 @@ import ProgramasView from '../components/panel/ProgramasView'
 import ConfigView from '../components/panel/ConfigView'
 import CRMView from '../components/panel/CRMView'
 import ComoFuncionaView from '../components/panel/ComoFuncionaView'
+import Signature from '../components/layout/Signature'
 
 const items = [
   { id: 'chat',      label: 'Chat con Gatto', icon: <ChatIcon /> },
@@ -87,6 +88,9 @@ export default function PanelPage() {
         >
           <ArrowLeftIcon /> Volver al inicio
         </button>
+        <div className="border-t border-ink-200 px-5 py-4">
+          <Signature variant="panel" />
+        </div>
       </aside>
 
       {/* ── MOBILE HEADER ── */}
@@ -133,6 +137,9 @@ export default function PanelPage() {
         >
           <ArrowLeftIcon /> Volver al inicio
         </button>
+        <div className="border-t border-ink-200 px-5 py-4">
+          <Signature variant="panel" />
+        </div>
       </div>
 
       {/* ── MAIN ── */}

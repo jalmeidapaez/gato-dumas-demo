@@ -1,4 +1,5 @@
 import Navbar from '../components/layout/Navbar'
+import Signature from '../components/layout/Signature'
 import Hero from '../components/landing/Hero'
 import StatsBand from '../components/landing/StatsBand'
 import Features from '../components/landing/Features'
@@ -20,6 +21,10 @@ export default function LandingPage() {
         <p className="mt-2 text-sm text-ink-400">
           Gatto · Inteligencia Artificial de Gato Dumas — Demo de agente comercial
         </p>
+        <div className="mx-auto mt-6 h-px w-16 bg-ink-200" />
+        <div className="mt-6 flex justify-center">
+          <Signature />
+        </div>
       </footer>
     </div>
   )
