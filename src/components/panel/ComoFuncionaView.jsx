@@ -158,7 +158,7 @@ export default function ComoFuncionaView() {
           Menos consultas sin responder, menos tiempo perdido en preguntas repetitivas.
           Más prospectos bien orientados, sin que el asistente de admisiones esté pendiente del teléfono.
         </p>
-        <a href="mailto:pilar@gatodumas.com" className="btn-gold relative mt-6 text-sm">
+        <a href="mailto:automatizacioneshcg@gmail.com" className="btn-gold relative mt-6 text-sm">
           Hablemos de cómo llevarlo a Gato Dumas
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>

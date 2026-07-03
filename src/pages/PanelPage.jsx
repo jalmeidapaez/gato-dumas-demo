@@ -143,7 +143,7 @@ export default function PanelPage() {
       </div>
 
       {/* ── MAIN ── */}
-      <main className="flex flex-1 flex-col overflow-hidden">
+      <main className="flex flex-1 flex-col overflow-y-auto">
         {views[active]}
       </main>
     </div>
